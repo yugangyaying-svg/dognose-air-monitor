@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>狗鼻子 · 接线图（左右对连版 v4）</title>
+<style>
+  :root{
+    --ink:#181c21; --muted:#5f6773; --line:#e3e7ec;
+    --red:#e53935; --black:#212121; --yellow:#e19108; --blue:#1e88e5; --orange:#f07600;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:0 0 80px;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+       color:var(--ink);background:#fff;line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  header{padding:44px 0 16px;border-bottom:3px solid var(--ink);margin-bottom:26px}
+  h1{font-size:30px;margin:0 0 10px;letter-spacing:-.5px}
+  .sub{color:var(--muted);font-size:15.5px}
+  h2{font-size:23px;margin:56px 0 8px;padding-left:14px;border-left:6px solid var(--red)}
+  h3{font-size:17.5px;margin:26px 0 6px}
+  p{margin:10px 0;font-size:16.5px}
+  .lead{font-size:16px;color:var(--muted);margin:6px 0 18px}
+  figure{margin:20px 0 8px}
+  figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}
+  figcaption{font-size:13.5px;color:var(--muted);margin-top:8px;text-align:center}
+  .key{background:#f7f9fb;border:1px solid var(--line);border-left:5px solid var(--red);
+       border-radius:8px;padding:14px 18px;margin:18px 0;font-size:16px}
+  .key b{color:var(--red)}
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15.5px}
+  th,td{border:1px solid var(--line);padding:11px 13px;text-align:left;vertical-align:top}
+  th{background:#f7f9fb;font-weight:700;font-size:15px}
+  td.mono{font-family:ui-monospace,Consolas,monospace;font-size:15px}
+  .dot{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+  .r{background:var(--red)}.k{background:var(--black)}.y{background:var(--yellow)}
+  .b{background:var(--blue)}.o{background:var(--orange)}.g{background:#c8ced7}
+  ul,ol{padding-left:24px;font-size:16.5px}
+  li{margin:7px 0}
+  .warn{background:#fff5f5;border:1px solid #ffd6d6;border-radius:8px;padding:14px 18px;
+        margin:18px 0;color:#b3261e;font-size:16px}
+  .fix{background:#fffaf0;border:1px solid #ffe0b2;border-radius:8px;padding:14px 18px;
+       margin:18px 0;font-size:16px}
+  .tip{background:#f2f8ff;border:1px solid #cfe4ff;border-radius:8px;padding:14px 18px;
+       margin:18px 0;font-size:16px;color:#12457c}
+  .check{list-style:none;padding-left:0}
+  .check li{padding-left:32px;position:relative;margin:10px 0}
+  .check li::before{content:"";position:absolute;left:0;top:7px;width:17px;height:17px;
+       border:2px solid #b9c0c9;border-radius:4px}
+  .steps{counter-reset:s}
+  .steps h2::before{counter-increment:s;content:counter(s);display:inline-block;
+       width:34px;height:34px;line-height:34px;text-align:center;background:var(--ink);
+       color:#fff;border-radius:50%;font-size:17px;margin-right:12px;margin-left:-22px;vertical-align:2px}
+  footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  @media (max-width:640px){h1{font-size:22px}h2{font-size:18px}table{font-size:14px}th,td{padding:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>狗鼻子 · 接线图（左右对连版）</h1>
+  <div class="sub">ESP32-S3-N16R8 &nbsp;+&nbsp; BME688 &nbsp;+&nbsp; SELOKY/XY-MOS &nbsp;+&nbsp; VIVOSUN T6</div>
+</header>
+
+<div class="key">
+  <b>先记住一句话：</b>整台机器一共 <b>9 根线</b>——
+  BME688 出 <b>4 根</b>，MOS 到 ESP32 <b>2 根</b>，风扇到 MOS <b>3 根</b>（第 4 根白线不接）。
+  ESP32 这边用到 <b>6 个针位</b>：<b>上排第 1、4、5、7 个</b>，加 <b>下排两头各一个 GND</b>。
+</div>
+
+<div class="fix">
+  <b>怎么看「第几个针」：</b>把 ESP32 横过来放，<b>天线那一头朝左、Type-C 那一头朝右</b>。<br>
+  上面那一条叫 <b>上排</b>，下面那一条叫 <b>下排</b>；<b>从左边（天线那头）往右数</b>，第一个就是「第 1 个」。<br>
+  板子上有两个 3V3（上排第 1 个、第 2 个），<b>本教程只用第 1 个，也就是最靠天线的那一个</b>。
+</div>
+
+<div class="warn">
+  <b>下排有两个 GND，一左一右，别搞混：</b><br>
+  · <b>下排第 1 个 GND（天线那头，最左边）</b> → 接 BME688 的黑线<br>
+  · <b>下排最末一针 GND（Type-C 那头，最右边）</b> → 接 MOS 板的黑线<br>
+  这两个针是同一个电（都是 GND），但<b>一个针只能插一根杜邦线</b>，所以必须分开用。<br>
+  图 1 里最右那个 GND 标着「<b>MOS 用这针</b>」，图 2 里最左那个 GND 标着「<b>传感器占用</b>」——
+  这两个标注就是提醒你：那个针已经被另一根线占了，别往它上面插。
+</div>
+
+<h2>两个 Type-C 口：哪个烧程序，哪个供电</h2>
+
+<p class="lead">这块板头上有<b>两个一模一样的 Type-C</b>，上下挨着。它们不是随便给两个的，分工不一样。</p>
+
+<table>
+  <tr><th style="width:170px">口</th><th>它是干什么的</th><th style="width:210px">本方案怎么用</th></tr>
+  <tr>
+    <td><b>UART / COM 口</b><br><span style="color:var(--muted);font-size:14px">经 CH340 转串口</span></td>
+    <td>电脑通过它和芯片「说话」。板上有自动复位电路，<b>烧程序不用手按 BOOT</b></td>
+    <td><b>烧程序 + 供电，都用这个口</b></td>
+  </tr>
+  <tr>
+    <td><b>USB 口</b><br><span style="color:var(--muted);font-size:14px">原生 USB，直通芯片</span></td>
+    <td>芯片自带的 USB。也能烧，但要电脑驱动对、ESPHome 配置也对，新手容易卡在这一步</td>
+    <td><b>本方案不用它</b></td>
+  </tr>
+</table>
+
+<div class="key">
+  <b>结论：一根线，插 UART / COM 那个口，烧程序和供电一次搞定。</b><br>
+  烧完以后把线拔下来，插到 <b>5V 充电器</b>（还是这个口），板子就自己跑，不用连电脑。
+</div>
+
+<h3>怎么认出哪个是 COM 口（30 秒）</h3>
+
+<ol>
+  <li>拿 USB 线插其中一个口，另一头插电脑。</li>
+  <li>打开「设备管理器」→ 展开 <b>端口 (COM 和 LPT)</b>。</li>
+  <li>看冒出来的名字：
+    <ul>
+      <li>写着 <b>USB-SERIAL CH340 (COMx)</b> 之类 → <b>这个口就是 COM 口，记下它</b>（COM 号因机器而异）。</li>
+      <li>写着 <b>USB 串行设备</b> / <b>USB JTAG/serial debug unit</b> → 这是原生 USB 口，换另一个。</li>
+    </ul>
+  </li>
+  <li>拔下来换另一个口再插一次，对比一下，两个口就分清了。以后固定用 COM 那个。</li>
+</ol>
+
+<div class="tip">
+  <b>先看丝印：</b>有些批次的板子在两个口旁边直接印了 <span class="mono">USB</span> 和 <span class="mono">COM</span>（或 <span class="mono">UART</span>），
+  那就照着插 COM 那个，不用测。<br>
+  <b>没印的话：</b>直接用 ESPHome 试。插上后点「安装 → 接线的板子 / 串口」，
+  能列出串口并且开始烧 = 就是这个口；报 <span class="mono">Failed to connect</span> 或根本列不出串口 = 拔下来换另一个口。
+  换一次基本就对了。
+</div>
+
+<div class="warn">
+  <b>两个口不要同时插。</b>它们是两路 5V 并到同一根电源轨上，同时插等于两个充电器对着顶，没必要冒这个险。
+  任何时候<b>只插一个</b>。
+</div>
+
+<div class="steps">
+
+<h2>先焊 MOS 板上这两个孔</h2>
+
+<p class="lead">这一步跳过去，后面全接不上。MOS 板左侧那个 6 孔的排针（丝印 J1），只用最上面和下面各一个孔。</p>
+
+<table>
+  <tr><th style="width:130px">位置</th><th>长什么样</th><th style="width:180px">焊什么</th></tr>
+  <tr>
+    <td class="mono">(PWM)+</td>
+    <td>J1 排针里，<b>最上面一行靠左的那个大孔</b>；板子上印着 <span class="mono">(PWM)+</span>，有一根白色箭头指过来</td>
+    <td><span class="dot o"></span>焊一根线 → 接 ESP32</td>
+  </tr>
+  <tr>
+    <td class="mono">GND</td>
+    <td>J1 排针里，<b>最下面一行靠左的那个大孔</b>；板子上印着 <span class="mono">GND</span></td>
+    <td><span class="dot k"></span>焊一根线 → 接 ESP32</td>
+  </tr>
+</table>
+
+<div class="warn">
+  焊之前先确认：这两个孔<b>孔壁是银白色（有铜）</b>才焊得牢。中间那几个孔<b>不要焊</b>，焊了也用不上。
+  焊完拉一下线，不掉才算焊好；虚焊是后面「风扇不转」最常见的原因。
+</div>
+
+<h2>BME688 → ESP32：4 根线</h2>
+
+<p class="lead">左边是传感器实物，右边是 ESP32。彩线两头都有圆点，圆点落在哪，线就接哪。</p>
+
+<figure>
+  <img src="assets/教程图_v14/01_BME到ESP32_对连.png" alt="BME688 到 ESP32 的四根线">
+  <figcaption>图 1 · BME688 的 4 个孔 ↔ ESP32 的 4 个针（右边黑板上每个针都写了「第几个」）</figcaption>
+</figure>
+
+<table>
+  <tr><th style="width:90px">线色</th><th>BME688 这头（从左往右数第几个孔）</th><th>ESP32 那头（哪一排 · 第几个）</th></tr>
+  <tr><td><span class="dot r"></span>红</td><td><b>VIN</b> —— 第 1 孔（最左边）</td><td><b>上排第 1 个</b>，丝印 3V3（<b>不是</b>第 2 个 3V3）</td></tr>
+  <tr><td><span class="dot k"></span>黑</td><td><b>GND</b> —— 第 3 孔</td><td><b>下排第 1 个</b>，丝印 GND（<b>天线那一头</b>，整排最左）</td></tr>
+  <tr><td><span class="dot y"></span>黄</td><td><b>SCK</b> —— 第 4 孔</td><td><b>上排第 4 个</b>，丝印 4</td></tr>
+  <tr><td><span class="dot b"></span>蓝</td><td><b>SDI</b> —— 第 6 孔</td><td><b>上排第 5 个</b>，丝印 5</td></tr>
+</table>
+
+<div class="warn">
+  <b>3Vo / SDO / CS 三个孔（第 2、5、7 孔）永远空着，图上打了红叉。</b><br>
+  特别是 3Vo —— 它是传感器的<b>输出</b>，把它接到电源上会直接把传感器烧掉。
+  上排第 2 个（另一个 3V3）、第 3 个（RST）、第 6 个（6）也都空着。
+</div>
+
+<h2>MOS 控制板 → ESP32：2 根线</h2>
+
+<p class="lead">这块板上有 6 个接点，这一节先说接到 ESP32 的 2 个。</p>
+
+<figure>
+  <img src="assets/教程图_v14/02_MOS到ESP32_对连.png" alt="MOS 控制板到 ESP32 的两根线">
+  <figcaption>图 2 · J1 的两个孔 ↔ ESP32 的上排第 7 个、下排最末一针</figcaption>
+</figure>
+
+<table>
+  <tr><th style="width:90px">线色</th><th>MOS 这头（J1 排针）</th><th>ESP32 那头（哪一排 · 第几个）</th></tr>
+  <tr><td><span class="dot o"></span>橙</td><td><b>(PWM)+</b> —— J1 最上面那个大孔（刚焊的）</td><td><b>上排第 7 个</b>，丝印 7</td></tr>
+  <tr><td><span class="dot k"></span>黑</td><td><b>GND</b> —— J1 下面那个大孔（刚焊的）</td><td><b>下排最末一针</b>，丝印 GND（<b>Type-C 那一头</b>，整排最右）</td></tr>
+</table>
+
+<div class="key">
+  这两根就是「开关线」：ESP32 从 <b>7 号针</b> 发出信号，MOS 板收到后把风扇的控制线拉到地，风扇就转起来。
+  <b>ESP32 不直接驱动风扇</b>，它只出信号，力气活由 MOS 板干。
+</div>
+
+<h2>风扇 4 芯线 → MOS：3 根，1 根不接</h2>
+
+<p class="lead">风扇那头是 xiwai 的 Type-C 转 4 芯线，剥开以后是红、黑、蓝、白四根。</p>
+
+<table>
+  <tr><th style="width:90px">线色</th><th>接到 MOS 哪个螺丝</th><th>作用</th></tr>
+  <tr><td><span class="dot r"></span>红</td><td><b>DC+</b> —— 下面那组螺丝，<b>右边</b>那个</td><td>12V 正</td></tr>
+  <tr><td><span class="dot k"></span>黑</td><td><b>DC−</b> —— 下面那组螺丝，<b>左边</b>那个</td><td>12V 负（地）</td></tr>
+  <tr><td><span class="dot b"></span>蓝</td><td><b>OUT−</b> —— 上面那组螺丝，<b>左边</b>那个</td><td>风扇控制线</td></tr>
+  <tr><td><span class="dot g"></span>白</td><td><b>不接</b>，剪短包好</td><td>TACH 测速，本方案用不到</td></tr>
+</table>
+
+<div class="warn">
+  <b>MOS 板两组螺丝千万别搞反：</b><br>
+  <b>上面那组</b>（丝印 OUT− / OUT+）= <b>输出</b>，接风扇蓝线；OUT+ 空着。<br>
+  <b>下面那组</b>（丝印 DC− / DC+）= <b>电源输入</b>，接风扇红黑 12V。<br>
+  搞反了轻则不工作，重则烧板。
+</div>
+
+<h2>整套连起来长这样</h2>
+
+<figure>
+  <img src="assets/教程图_v14/03_整套系统.png" alt="整套系统拓扑">
+  <figcaption>图 3 · 四件东西、九条线，一目了然</figcaption>
+</figure>
+
+<h2>通电前，逐条对一遍</h2>
+
+<ul class="check">
+  <li>红线的两头：BME688 第 1 孔 VIN ↔ ESP32 <b>上排第 1 个</b>（不是第 2 个 3V3）</li>
+  <li>黑线（传感器）：BME688 第 3 孔 GND ↔ ESP32 <b>下排第 1 个</b>（天线那头，最左）</li>
+  <li>黄线：BME688 第 4 孔 SCK ↔ ESP32 <b>上排第 4 个</b></li>
+  <li>蓝线（传感器）：BME688 第 6 孔 SDI ↔ ESP32 <b>上排第 5 个</b></li>
+  <li>橙线：MOS 的 (PWM)+ ↔ ESP32 <b>上排第 7 个</b></li>
+  <li>黑线（MOS）：MOS 的 GND ↔ ESP32 <b>下排最末一针</b>（Type-C 那头，最右）—— <b>和传感器黑线不是同一个针</b></li>
+  <li>风扇红 → <b>DC+</b>，风扇黑 → <b>DC−</b>，风扇蓝 → <b>OUT−</b>，白线包好不接</li>
+  <li>BME688 的 3Vo / SDO / CS <b>确实空着</b>，没有一根线碰它们</li>
+  <li>USB 线插在 <b>COM 那个口</b>，另一个口空着</li>
+  <li>所有杜邦线都插到底了，轻轻拉一下不掉</li>
+</ul>
+
+<div class="key">
+  <b>ESP32 上共 6 个针位：</b>上排第 1（3V3）、第 4（4）、第 5（5）、第 7（7），
+  下排第 1（GND，天线那头）、下排最末一针（GND，Type-C 那头）。<br>
+  每个针只插一根线，不用合并、不用拧线。
+</div>
+
+<h2>接错了会怎样</h2>
+
+<table>
+  <tr><th style="width:260px">接错的样子</th><th>后果</th></tr>
+  <tr><td>红线上到上排第 2 个 3V3</td><td>能用。两个 3V3 是同一个电，但教程统一接第 1 个，方便排查</td></tr>
+  <tr><td>红线上到 5V 或者 VIN</td><td><b>烧传感器</b>。BME688 只能吃 3.3V</td></tr>
+  <tr><td>线接到 3Vo</td><td><b>烧传感器</b>。3Vo 是输出，不是输入</td></tr>
+  <tr><td>SCK / SDI 接反</td><td>不烧，但读不到数据，串口一直报错</td></tr>
+  <tr><td>两根黑线都往下排最左那个 GND 上怼</td><td>插不进去，或者插进去松掉 → 时好时坏。要分开：一根最左、一根最右</td></tr>
+  <tr><td>风扇红黑接到 OUT 那组</td><td>MOS 不工作，风扇不转（12V 加在了输出侧）</td></tr>
+  <tr><td>风扇蓝线接到 DC+</td><td>风扇一直转，ESP32 控制不了</td></tr>
+  <tr><td>GND 没共地</td><td>信号没有参考点，风扇乱转或者完全不转</td></tr>
+  <tr><td>USB 线插了原生 USB 口去烧录</td><td>ESPHome 可能报 Failed to connect。拔下来换另一个口</td></tr>
+  <tr><td>两个 Type-C 同时插</td><td>两路 5V 对顶，别这么干</td></tr>
+</table>
+
+<h2>接完不通？先查这三条</h2>
+
+<table>
+  <tr><th style="width:230px">现象</th><th>先查什么</th></tr>
+  <tr>
+    <td>日志里扫不到 BME688</td>
+    <td>ESPHome 的 <span class="mono">i2c: scan: true</span> 会把扫到的地址打在日志里，把 <span class="mono">address:</span> 改成扫到的那个（常见 0x76 / 0x77）。
+        还是没有，就把 <b>SDO 接到上排第 2 个 3V3</b>（那个 3V3 本来是空的），地址会变成 0x77</td>
+  </tr>
+  <tr>
+    <td>风扇不转</td>
+    <td>① J1 那两个孔有没有虚焊（拉一下线）；② 风扇红黑是不是接到了下面那组 DC 螺丝；③ 橙线是不是在上排第 7 个</td>
+  </tr>
+  <tr>
+    <td>ESPHome 烧不进去</td>
+    <td>换另一个 Type-C 口再试。原生 USB 口经常报 Failed to connect</td>
+  </tr>
+</table>
+
+</div><!-- /steps -->
+
+<footer>
+  图 1 / 2 / 3 由实物照片 + 丝印实测绘制，针脚序号从「天线那一头」开始数。<br>
+  狗鼻子空气监测项目 · 接线图 v4（左右对连版 · 双 GND 分离 · 双 Type-C 说明）
+</footer>
+
+</div>
+</body>
+</html>

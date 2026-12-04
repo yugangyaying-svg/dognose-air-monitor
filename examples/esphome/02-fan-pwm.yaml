@@ -1,0 +1,20 @@
+# 风扇 PWM 控制配置（教学骨架，已脱敏）
+# 用途：用 LEDC 驱动低边 MOSFET，实现无级调速
+# 注意：三个关键参数 inverted / zero_means_zero / min_power 缺一不可
+
+output:
+  - platform: ledc
+    id: fan_pwm
+    pin: GPIO7                # 避开 strapping 脚（如 GPIO8 / GPIO9）
+    frequency: 12000 Hz
+    inverted: true            # 低边 MOS 必须反相
+    zero_means_zero: true     # speed=0 时真停机
+    min_power: 0.35           # 占空比太低风扇起转不了
+
+fan:
+  - platform: speed
+    id: fan
+    output: fan_pwm
+    speed_count: 100
+
+# Web 界面手动调速（自动判定在 03 示例中加入）

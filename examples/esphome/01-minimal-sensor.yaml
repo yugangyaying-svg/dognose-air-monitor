@@ -1,0 +1,35 @@
+# 最小传感器测试配置（教学骨架，已脱敏）
+# 用途：首次上电确认 I2C 传感器能被识别、读数稳定
+
+esphome:
+  name: dognose-min
+  platform: ESP32
+  board: esp32-s3-devkitc-1
+
+wifi:
+  ssid: "YOUR_SSID"          # 替换为自己的 Wi-Fi
+  password: "YOUR_PASSWORD"
+
+logger:
+  hardware_uart: UART0       # 使用默认 UART，避免占用下载口
+
+# I2C 总线：BME688 接线见 docs/02
+i2c:
+  sda: GPIO5
+  scl: GPIO4
+  scan: true                 # 启动时扫描，日志里看 0x77 / 0x76
+
+sensor:
+  - platform: bme68x_bsec2_i2c
+    model: bme688
+    address: 0x77             # 扫不到可改 0x76
+    update_interval: 30s
+    temperature:
+      name: "温度"
+    humidity:
+      name: "湿度"
+    pressure:
+      name: "气压"
+    gas_resistance:
+      name: "气味电阻"        # 电阻越低＝异味越重
+      id: bme_gas

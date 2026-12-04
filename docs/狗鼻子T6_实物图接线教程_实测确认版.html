@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>狗鼻子 × VIVOSUN T6 · 实物图接线教程（实测确认版）</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#fff; --ink:#1f2430; --muted:#6b7280; --line:#e5e7eb;
+    --blue:#2563eb; --blue-bg:#eff6ff; --green:#15803d; --green-bg:#f0fdf4;
+    --red:#b91c1c; --red-bg:#fef2f2; --amber:#b45309; --amber-bg:#fffbeb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;padding:28px 16px}
+  .wrap{max-width:1000px;margin:0 auto}
+  header{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px;margin-bottom:18px}
+  h1{font-size:25px;font-weight:700;line-height:1.4}
+  .sub{color:var(--muted);font-size:14px;margin-top:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .meta span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 11px;font-size:12px;color:var(--muted)}
+  .meta b{color:var(--ink)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 30px;margin-bottom:18px}
+  h2{font-size:18px;font-weight:700;padding-bottom:11px;border-bottom:2px solid var(--blue-bg);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .num{background:var(--blue);color:#fff;width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+  h3{font-size:15px;font-weight:600;margin:20px 0 8px}
+  p{font-size:14px;color:#374151;margin:8px 0}
+  ul,ol{margin:8px 0 8px 22px;font-size:14px;color:#374151}li{margin:6px 0}
+  .callout{border-left:4px solid var(--amber);background:var(--amber-bg);border-radius:0 10px 10px 0;padding:13px 17px;margin:13px 0;font-size:13.5px;color:#78350f}
+  .callout.info{border-color:var(--blue);background:var(--blue-bg);color:#1e3a8a}
+  .callout.red{border-color:var(--red);background:var(--red-bg);color:#7f1d1d}
+  .callout.green{border-color:var(--green);background:var(--green-bg);color:#14532d}
+  figure{margin:18px 0}
+  figure img{width:100%;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{text-align:center;font-size:12.5px;color:var(--muted);margin-top:8px}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+  th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--bg);font-weight:600;color:var(--muted);font-size:12.5px}
+  tr:last-child td{border-bottom:none}
+  code{background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#6d28d9}
+  .bigcheck{list-style:none;margin-left:0}
+  .bigcheck li{padding-left:28px;position:relative;margin:9px 0}
+  .bigcheck li:before{content:"☐";position:absolute;left:0;font-size:17px;color:var(--blue);top:-1px}
+  .bigcheck li.done:before{content:"☑";color:var(--green)}
+  .pin{display:inline-block;background:var(--blue-bg);color:var(--blue);border-radius:5px;padding:1px 7px;font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:600}
+  .kw{background:var(--red-bg);color:var(--red);padding:1px 5px;border-radius:4px;font-weight:600}
+  .ok{background:var(--green-bg);color:var(--green);padding:1px 7px;border-radius:4px;font-weight:600}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>狗鼻子 × VIVOSUN T6 · 实物图接线教程</h1>
+  <p class="sub">实测确认版 —— 全部用<b>真实实物照片 + 中文标注</b>。线色与极性已在你这台 T6 上<b>实测确认</b>：三组电压自洽、短接黑蓝验证通过，照图接线即可。</p>
+  <div class="meta">
+    <span>适合 <b>零基础 / 已拿到实物</b></span>
+    <span>核心方案 <b>GitHub MIT 实测（lcoppenr/esphome-vivosun-t8-fan）</b></span>
+    <span>实测状态 <b>红黑 12V ✅ · 黑蓝 1V ✅ · 短接验证 ✅（2026-11-24）</b></span>
+    <span>安全边界 <b>12V 绝不进 ESP32 · 不拆风扇 · 不剪原线</b></span>
+    <span>修订 <b>2026-11-24（实测确认版，取代"已焊接实测版"）</b></span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="num">0</span>先看全景：6 个实物零件</h2>
+  <p>对照片认识每个零件，再逐张看接线细节。接线顺序：<b>转接线母座对插风扇 → 红黑蓝接 MOSFET → MOSFET 的 PWM/GND 接 ESP32 → BME688 接 ESP32 → 手机充电器给 ESP32 供电</b>。</p>
+  <figure><img src="assets/real_annotated/05_完整接线总览.png" alt="完整接线总览"><figcaption>实物图 5：6 个零件全景与接线顺序（红黑蓝白 4 线、MOSFET、ESP32、BME688、杜邦线）</figcaption></figure>
+  <div class="callout green"><b>本版（实测确认版）相比旧版的更新：</b>① 万用表三组实测全部完成——红黑 12V、红蓝 11V、黑蓝 ≈1V，数据自洽；② <b>短接黑—蓝验证通过</b>——短接风扇停、松开恢复全速，蓝线控制线身份与极性坐实；③ 旧文档"蓝线浮空 ≈12V"是 T8 的预期值，你这台 T6 实测是 1V，以实测为准；④ 接线方式与三个必配参数<b>均不变</b>。</div>
+</section>
+
+<section>
+  <h2><span class="num">1</span>认线：风扇 4Pin 的 4 种颜色</h2>
+  <p>这是整件事的核心。线色已实测确认，<b>按颜色认，不要按位置死记</b>（不同批次线的位置可能不同）：</p>
+  <figure><img src="assets/real_annotated/01_转接线线色.png" alt="转接线线色"><figcaption>实物图 1：红=+12V、白=TACH（不接）、黑=GND、蓝=控制线（均已实测确认）</figcaption></figure>
+  <table>
+    <thead><tr><th>线色</th><th>功能</th><th>实测证据（2026-11-24，拔掉 E12）</th><th>接到哪里</th></tr></thead>
+    <tbody>
+      <tr><td><b style="color:#b91c1c">红</b></td><td>+12V（<b>风扇自己输出</b>）</td><td>红—黑 = 12V <span class="ok">✅ 已测</span></td><td>MOSFET <span class="pin">IN+</span>（DC+）</td></tr>
+      <tr><td><b>黑</b></td><td>GND 地</td><td>作参考地，三组读数自洽 <span class="ok">✅</span></td><td>MOSFET <span class="pin">IN−</span> + ESP32 <span class="pin">GND</span></td></tr>
+      <tr><td><b style="color:#2563eb">蓝</b></td><td><b>控制线</b>（真正驱动风速）</td><td>黑—蓝 ≈1V；<b>短接黑—蓝 → 风扇停，松开 → 全速</b> <span class="ok">✅ 已测</span></td><td>MOSFET <span class="pin">OUT−</span></td></tr>
+      <tr><td>白</td><td>TACH 转速反馈</td><td>不接</td><td><b>不接</b>（低速读数不可靠）</td></tr>
+    </tbody>
+  </table>
+  <div class="callout info"><b>反直觉但重要：</b>12V 是风扇<b>输出</b>给你控制用的，不是你给风扇供电——风扇转自己用市电。蓝线悬空时风扇全速转（本机实测悬空电压约 1V），这是<b>失效安全</b>设计：控制线断开 = 持续排风，对鱼房是安全方向。</div>
+  <div class="callout"><b>为什么蓝线只测到 1V 而不是 12V？</b>万用表直流档读的是<b> PWM 平均电压</b>，不是峰值——1V 这个数字本身不能用来判断线色，<b>真正定性靠的是短接测试</b>（见第 2 节）。这也是为什么蓝线必须经 MOSFET 隔离、绝不直连 ESP32 的 GPIO。</div>
+</section>
+
+<section>
+  <h2><span class="num">2</span>万用表实测 + 短接验证：三点，全部完成 ✅</h2>
+  <figure><img src="assets/real_annotated_v2/C_万用表实测与短接验证.png" alt="万用表实测与短接验证"><figcaption>实物图 C：三组实测电压自洽 + 短接黑—蓝验证（2026-11-24，均已拔掉 E12）</figcaption></figure>
+  <p>上电前的测量确认已全部完成，这是你这台 T6 的实测记录：</p>
+  <table>
+    <thead><tr><th>#</th><th>测试</th><th>结果</th><th>证明了什么</th></tr></thead>
+    <tbody>
+      <tr><td>①</td><td>红表笔碰红线、黑表笔碰黑线</td><td><b>12V</b> <span class="ok">✅</span></td><td>红线 = +12V，黑线 = GND</td></tr>
+      <tr><td>②</td><td>红表笔碰蓝线 / 黑表笔碰蓝线</td><td>红—蓝 <b>11V</b>、黑—蓝 <b>≈1V</b> <span class="ok">✅</span></td><td>三组数据自洽（12−1=11），蓝线是信号线而非电源</td></tr>
+      <tr><td>③</td><td><b>短接黑—蓝</b>（拔 E12、风扇全速时）</td><td><b>风扇停转</b>；松开<b>恢复全速</b> <span class="ok">✅</span></td><td>蓝线 = 控制线；<b>拉低=停 / 浮空=全速</b>；断线自动回全速（失效安全）</td></tr>
+    </tbody>
+  </table>
+  <div class="callout green"><b>短接测试为什么是决定性的：</b>把蓝线拉到地风扇就停、松开就恢复——这正是低边 MOSFET 开关要复现的行为。MOSFET 导通 = 把蓝线拉到地（降速/停），关断 = 蓝线悬空（全速）。极性方向与 <code>inverted: true</code> 的逻辑完全对上，接线方案由此锁定。</div>
+  <div class="callout red"><b>例外情况（你已排除）：</b>若测到交流高压（AC 几十伏）立刻停手；若短接蓝线风扇毫无反应，则蓝线不是控制线，需改测白线——你的实测已通过，此条作废。</div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>12V 边界 + 独立供电 + 共地（务必先看）</h2>
+  <figure><img src="assets/real_annotated_v2/B_12V边界与独立供电.png" alt="12V边界与独立供电"><figcaption>实物图 B：12V 唯一回路、禁止接入点、ESP32 独立供电与三处共地</figcaption></figure>
+  <div class="callout red"><b>12V 只在一条回路上：</b>风扇红线 → MOSFET <span class="pin">IN+</span> → 内部开关 → <span class="pin">OUT−</span> → 风扇蓝线，由 MOSFET 通断来调速。<b>12V 绝不接</b> ESP32 的 <span class="pin">3V3</span>/<span class="pin">5V</span>/任何 GPIO，也绝不接 BME688 的 <span class="pin">VIN</span>——接上即烧毁。</div>
+  <div class="callout green"><b>ESP32 独立供电：</b>用手机充电器 5V/2A 插 ESP32 的 USB 口，不从风扇取电。风扇这条 4Pin 线<b>只用来控制风速</b>。</div>
+  <div class="callout"><b>共地是命门：</b>风扇黑线 + MOSFET <span class="pin">IN−</span>/<span class="pin">GND</span> + ESP32 <span class="pin">GND</span> 三者连一起。共地只是给 PWM 信号一个参考地，不是给 ESP32 供电；少了这根，风扇不受控。</div>
+</section>
+
+<section>
+  <h2><span class="num">4</span>MOSFET 每个端子接哪根线</h2>
+  <figure><img src="assets/real_annotated/02_MOSFET端子.png" alt="MOSFET端子"><figcaption>实物图 3：双路 MOSFET 模块，只用上面一路</figcaption></figure>
+  <table>
+    <thead><tr><th>MOSFET 端子</th><th>接哪里</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pin">IN+</span>（DC+）</td><td>风扇<b>红线</b>（+12V）</td><td><b>必须接</b>，且应读到稳定约 12V</td></tr>
+      <tr><td><span class="pin">IN−</span>（DC−）</td><td>风扇<b>黑线</b>（GND）</td><td>共地</td></tr>
+      <tr><td><span class="pin">OUT−</span></td><td>风扇<b>蓝线</b>（控制线）</td><td>导通时把蓝线拉到地 = 降速/停（已实测验证）</td></tr>
+      <tr><td><span class="pin">OUT+</span></td><td>不接</td><td>本方案不用</td></tr>
+      <tr><td><span class="pin">PWM</span></td><td>ESP32 <span class="pin">GPIO7</span></td><td>避开 strapping 脚 GPIO8/9</td></tr>
+      <tr><td><span class="pin">GND</span></td><td>ESP32 <span class="pin">GND</span></td><td>PWM 参考地，必须接</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2><span class="num">5</span>BME688 已焊接 → 只接 4 根</h2>
+  <figure><img src="assets/real_annotated_v2/A_BME688已焊接接线.png" alt="BME688已焊接接线"><figcaption>实物图 A：底部 7 孔已焊排针，VIN/GND/SCK/SDI 四根直插</figcaption></figure>
+  <table>
+    <thead><tr><th>BME688（已焊排针）</th><th>ESP32</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pin">VIN</span></td><td><span class="pin">3V3</span></td><td>供电 3.3V</td></tr>
+      <tr><td><span class="pin">GND</span></td><td><span class="pin">GND</span></td><td>接地</td></tr>
+      <tr><td><span class="pin">SCK</span></td><td><span class="pin">GPIO4</span>（SCL）</td><td>时钟</td></tr>
+      <tr><td><span class="pin">SDI</span></td><td><span class="pin">GPIO5</span>（SDA）</td><td>数据</td></tr>
+      <tr><td><span class="kw">3Vo</span> / SDO / CS</td><td>不接</td><td><b>3Vo 是模块输出电压，千万别接电源</b></td></tr>
+    </tbody>
+  </table>
+  <p>左右白色小座已不再使用，无需再买白座线。针脚丝印很小，插杜邦线前先用手机把板子放大拍照核对编号，别插到相邻脚。</p>
+</section>
+
+<section>
+  <h2><span class="num">6</span>ESP32 引脚位置</h2>
+  <figure><img src="assets/real_annotated/04_ESP32引脚.png" alt="ESP32引脚"><figcaption>实物图 5：GPIO7 / GND / 3V3 / GPIO4 / GPIO5 在板上的位置</figcaption></figure>
+  <p><span class="pin">GPIO7</span> 接 MOSFET 的 PWM；<span class="pin">GND</span> 共地；<span class="pin">3V3</span> 给 BME688 供电；<span class="pin">GPIO4</span>/<span class="pin">GPIO5</span> 分别接传感器的 SCK/SDI。</p>
+</section>
+
+<section>
+  <h2><span class="num">7</span>供电：两边互相独立</h2>
+  <ul>
+    <li><b>ESP32：</b>手机充电器 5V/≥2A 插 USB 口，小灯亮 = 正常。</li>
+    <li><b>BME688：</b>从 ESP32 的 3V3 取电，不用单独供电。</li>
+    <li><b>T6 风扇：</b>用原装电源线插市电，这部分<b>完全不动</b>。</li>
+  </ul>
+  <div class="callout info">控制侧电流很小，手机充电器足够；风扇走自己的市电，两边独立。系统只通过低压控制线调风扇转速。</div>
+</section>
+
+<section>
+  <h2><span class="num">8</span>软件：烧录现成的 ESPHome 配置</h2>
+  <ol>
+    <li>Home Assistant 装 <b>ESPHome 插件</b>，或电脑 <code>pip install esphome</code>，新建设备把配置粘进去。</li>
+    <li>同目录建 <code>secrets.yaml</code>，填 WiFi 名称密码、API 密钥、OTA 密码。</li>
+    <li>首次用 USB 线连 ESP32 烧录；之后 Home Assistant 里 OTA 无线更新。</li>
+  </ol>
+  <p>配置文件：<code>狗鼻子VIVOSUN_自动调速_ESPHome配置.yaml</code>（项目目录内，注释已按本次实测更新）。浏览器打开 ESP32 的 IP 可直接手动拉风速验证接线。</p>
+  <h3>三个必配参数——少一个风扇就不正常</h3>
+  <p><span class="kw">inverted: true</span>（对应实测"拉低=停/浮空=全速"的极性，不写卡满速调不动） · <span class="kw">zero_means_zero: true</span>（不写关了还停 35% 底速） · <span class="kw">min_power: 0.35</span>（低于约 35% 占空比起转不了）。配置里已写好，照烧即可，自己改时别删。</p>
+  <h3>自动调速怎么工作</h3>
+  <ul>
+    <li>BME688 气体电阻相对基线越低 → 异味越重 → 风速越高（20% → 45% → 70% → 100%）。</li>
+    <li><b>迟滞</b>：满档要连续 3 次高异味才触发，避免瞬时抖动。</li>
+    <li><b>斜坡</b>：升每次最多 +8%、降每次最多 −3%，保护电机、避免噪音突变。</li>
+    <li><b>手动优先</b>：Home Assistant 里关掉"自动调速"开关即可手动指定风速。</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="num">9</span>上电顺序 + 逐项打勾</h2>
+  <ol>
+    <li>先给 ESP32 通电（手机充电器），小灯亮 = 供电正常。</li>
+    <li>再给风扇通电。蓝线未驱动时全速转——正常（失效安全，已实测验证）。</li>
+    <li>ESP32 跑起 ESPHome 输出 PWM 后，在网页/HA 拉风速观察跟随。</li>
+  </ol>
+  <ul class="bigcheck">
+    <li class="done">万用表：红—黑 ≈ 12V（2026-11-23 已测）</li>
+    <li class="done">万用表：红—蓝 11V、黑—蓝 ≈1V（2026-11-24 已测，三组自洽）</li>
+    <li class="done">短接验证：短接黑—蓝风扇停、松开恢复全速（2026-11-24 已测，极性确认）</li>
+    <li>MOSFET：IN+←红、IN−←黑、OUT−←蓝、OUT+不接、PWM→GPIO7、GND→ESP32 GND</li>
+    <li>三处共地：风扇黑线 + MOSFET 地 + ESP32 GND</li>
+    <li>12V 没进 ESP32 的 3V3/5V/GPIO，也没进 BME688 的 VIN；蓝线没直连 GPIO</li>
+    <li>BME688（已焊）：VIN→3V3、GND→GND、SCK→GPIO4、SDI→GPIO5，3Vo 没接</li>
+    <li>ESPHome 三个必配参数都在，已烧录成功</li>
+    <li>全程没拆风扇端子盒、没碰 220V 市电</li>
+    <li>原 E12 控制器收好，随时能插回恢复</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="num">10</span>故障排查</h2>
+  <table>
+    <thead><tr><th>现象</th><th>原因</th><th>解决</th></tr></thead>
+    <tbody>
+      <tr><td>万用表测蓝线只有 1V，担心接错</td><td>正常——直流档读的是 PWM 平均值，非峰值</td><td>看短接测试：短接黑—蓝风扇停 = 蓝线没问题（已验证）</td></tr>
+      <tr><td>风扇满速、调不动</td><td>蓝线没接 OUT−，或漏 <code>inverted: true</code></td><td>核对蓝线；补参数</td></tr>
+      <tr><td>命令"关"仍停 35% 底速</td><td>漏 <code>zero_means_zero: true</code></td><td>补参数</td></tr>
+      <tr><td>风速乱跳/不受控</td><td><b>没共地</b>：ESP32 GND 没接黑线/MOSFET GND</td><td>补共地</td></tr>
+      <tr><td>IN+ 只约 6V、风扇固定中速</td><td>MOSFET 供电没接稳，工作在线性区</td><td>IN+ 稳接红线、IN− 接黑线</td></tr>
+      <tr><td>ESP32 反复进下载模式</td><td>PWM 接到 strapping 脚（GPIO8/9）</td><td>改用 GPIO7</td></tr>
+      <tr><td>BME688 读不到</td><td>地址错 / SCK-SDI 接反 / 3Vo 误接</td><td>地址试 0x76；核对 I²C；确认没接 3Vo</td></tr>
+      <tr><td>测到交流高压</td><td>碰到市电侧</td><td><b>立即断电停手</b>，只操作低压 Type-C 侧</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2><span class="num">11</span>恢复原状</h2>
+  <p>任何时候想恢复：拔掉 xiwai 转接线，把原来的 E12 控制器插回去，风扇立刻恢复出厂状态，完全不影响风扇本身。这就是"不剪线"改造最大的好处——可逆、无损。</p>
+  <div class="callout green"><b>一句话流程：</b>认线色（红黑蓝白）→ 三组电压已实测自洽 → 短接验证已通过（拉低=停/浮空=全速）→ 接 MOSFET（红/黑/蓝 + PWM/GND）→ BME688 焊好排针直插 4 根 → ESP32 独立供电 → 烧 ESPHome 现成配置 → 手动验证 → 交给自动调速 → 随时可恢复。</div>
+</section>
+
+<footer>狗鼻子 × VIVOSUN T6 · 实物照片标注教程（实测确认版）· 9 张实物标注图 + 现成配置 · 2026-11-24 · 依据本机实测修订</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# 异味 → 风速判定（教学骨架，已脱敏）
+# 用途：演示如何把气体电阻变化映射为风扇目标风速
+# 说明：这是极度简化的教学版本，真实项目含迟滞、斜坡、多因子、兜底强排
+
+interval:
+  - interval: 5s
+    then:
+      - lambda: |-
+          float gas = id(bme_gas).state;   // 对应 01 示例中的传感器 id
+          if (isnan(gas) || gas <= 0) return;
+
+          static float base = 0;
+          if (base == 0) base = gas;       // 首次读数作基线
+
+          float score = (base - gas) / base;  // 0=干净，越大越臭
+          float target = score > 0.5 ? 100 : (score > 0.1 ? 45 : 0);
+
+          static float cur = 0;
+          cur += std::clamp(target - cur, -3.0f, 8.0f);  // 升快降慢
+
+          auto call = id(fan).make_call();
+          call.set_speed((int) cur);
+          call.perform();

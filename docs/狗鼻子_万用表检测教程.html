@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>狗鼻子 · 万用表检测教程（ZOYI ZT102A）</title>
+<style>
+  :root{
+    --ink:#181c21; --muted:#5f6773; --line:#e3e7ec;
+    --red:#e53935; --black:#212121; --yellow:#e19108; --blue:#1e88e5; --orange:#f07600; --green:#18864b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:0 0 80px;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+       color:var(--ink);background:#fff;line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  header{padding:44px 0 16px;border-bottom:3px solid var(--ink);margin-bottom:26px}
+  h1{font-size:30px;margin:0 0 10px;letter-spacing:-.5px}
+  .sub{color:var(--muted);font-size:15.5px}
+  h2{font-size:23px;margin:56px 0 8px;padding-left:14px;border-left:6px solid var(--red)}
+  h3{font-size:17.5px;margin:26px 0 6px}
+  p{margin:10px 0;font-size:16.5px}
+  .lead{font-size:16px;color:var(--muted);margin:6px 0 18px}
+  figure{margin:20px 0 8px}
+  figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}
+  figcaption{font-size:13.5px;color:var(--muted);margin-top:8px;text-align:center}
+  .key{background:#f7f9fb;border:1px solid var(--line);border-left:5px solid var(--red);
+       border-radius:8px;padding:14px 18px;margin:18px 0;font-size:16px}
+  .key b{color:var(--red)}
+  .tip{background:#f2f8ff;border:1px solid #cfe4ff;border-radius:8px;padding:14px 18px;
+       margin:18px 0;font-size:16px;color:#12457c}
+  .warn{background:#fff5f5;border:1px solid #ffd6d6;border-radius:8px;padding:14px 18px;
+        margin:18px 0;color:#b3261e;font-size:16px}
+  .ok{background:#f1faf4;border:1px solid #cdebd8;border-radius:8px;padding:14px 18px;
+      margin:18px 0;color:#126c3d;font-size:16px}
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15.5px}
+  th,td{border:1px solid var(--line);padding:11px 13px;text-align:left;vertical-align:top}
+  th{background:#f7f9fb;font-weight:700;font-size:15px}
+  td.mono{font-family:ui-monospace,Consolas,monospace;font-size:15px}
+  ul,ol{padding-left:24px;font-size:16.5px}
+  li{margin:7px 0}
+  .dot{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+  .r{background:var(--red)}.k{background:var(--black)}.y{background:var(--yellow)}
+  .b{background:var(--blue)}.o{background:var(--orange)}.g{background:#c8ced7}
+  .check{list-style:none;padding-left:0}
+  .check li{padding-left:34px;position:relative;margin:9px 0}
+  .check li::before{content:"";position:absolute;left:0;top:7px;width:17px;height:17px;
+       border:2px solid #b9c0c9;border-radius:4px}
+  .steps{counter-reset:s}
+  .steps h2::before{counter-increment:s;content:counter(s);display:inline-block;
+       width:34px;height:34px;line-height:34px;text-align:center;background:var(--ink);
+       color:#fff;border-radius:50%;font-size:17px;margin-right:12px;margin-left:-22px;vertical-align:2px}
+  footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  @media (max-width:640px){h1{font-size:22px}h2{font-size:18px}table{font-size:14px}th,td{padding:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>狗鼻子 · 万用表上电前检测教程</h1>
+  <div class="sub">按你实际使用的 <b>ZOYI ZT102A（众仪 ZT-102A）</b> 写 &nbsp;·&nbsp; 目标：插 USB 之前先查出短路、虚焊、接错针</div>
+</header>
+
+<div class="key">
+  <b>这份教程只做一件事：</b>在<b>完全断电</b>的状态下，用万用表确认「不该通的地方不通、应该通的地方通」。
+  全部通过之前，<b>不要插 USB、不要接风扇电源、不要烧程序</b>。
+</div>
+
+<div class="warn">
+  <b>第一条红线：带电不测。</b><br>
+  USB 线拔掉，风扇 12V 电源拔掉，MOS 板不接电源。只在「板子完全裸」或「只接了信号线、没有任何电源」的状态下用通断档。<br>
+  ZT102A 的 <b>AUTO 档会自动识别电压</b>。如果你拿它去碰带电电路，它读到电压是正常功能，但那不是本教程要做的测试，也会把短路判断搞乱。
+</div>
+
+<h2>先认识你的 ZOYI ZT102A</h2>
+
+<table>
+  <tr><th style="width:180px">项目</th><th>怎么设置</th><th style="width:260px">为什么</th></tr>
+  <tr>
+    <td><b>旋钮档位</b></td>
+    <td>转到 <b>AUTO</b> 档。ZT102A 会自动识别通断、电阻、交直流电压。<br>
+        如果 AUTO 档短接表笔不响，也可以转到 <b>Ω / 蜂鸣符号档</b>。</td>
+    <td>本教程全部用「通断判断」，不用电压档。</td>
+  </tr>
+  <tr>
+    <td><b>黑表笔</b></td>
+    <td>插 <b>COM</b> 孔</td><td>公共端，所有测量都以它为参考。</td>
+  </tr>
+  <tr>
+    <td><b>红表笔</b></td>
+    <td>插 <b>VΩ</b> 孔</td><td>电压 / 电阻 / 通断共用。<b>不要插 mA 孔</b>。</td>
+  </tr>
+  <tr>
+    <td><b>mA 孔</b></td>
+    <td><b>不用</b></td><td>那是测小电流用的，内阻很低，误插到通断测试里会制造假短路。</td>
+  </tr>
+</table>
+
+<figure>
+  <img src="assets/教程图_万用表检测/01_万用表准备.png" alt="ZOYI ZT102A 万用表准备：AUTO 档、COM、VΩ、短接自检">
+  <figcaption>图 0 · ZOYI ZT102A 的准备动作：AUTO 档、黑笔 COM、红笔 VΩ、两笔短接必须蜂鸣</figcaption>
+</figure>
+
+<div class="steps">
+
+<h2>第 0 步：确认表和表笔是好的</h2>
+
+<ol>
+  <li>黑笔插 <b>COM</b>，红笔插 <b>VΩ</b>，旋钮转到 <b>AUTO</b>。</li>
+  <li>把两支笔尖直接碰在一起。</li>
+  <li>正常表现：<b>「滴」一声</b>，屏幕显示接近 <b>0Ω</b>（常见 0.0～0.3Ω，表笔线本身有一点点电阻）。</li>
+  <li>不响、显示 <span class="mono">OL</span>、或电阻明显很大 → 先换表笔 / 换电池 / 检查档位。<b>表本身没确认好，后面所有结果都不算数。</b></li>
+</ol>
+
+<div class="tip">
+  <b>为什么强调「接近 0Ω」：</b>通断档只要电阻低到一定程度就会响，响不代表真正 0Ω。
+  测一根线时，<b>既要听到响，也要看读数接近 0Ω</b>，才算这根线是好的。
+</div>
+
+<h2>第 1 步：测「不该通」的地方 —— 找短路</h2>
+
+<p class="lead">这一节的目的是找短路。两支笔分别碰下面每一对点。<b>正常＝不响，或者滴一下马上停</b>；<b>一直滴＝短路，立即停止上电</b>。</p>
+
+<figure>
+  <img src="assets/教程图_万用表检测/02_不该通的检测.png" alt="7 组不该导通的检测点">
+  <figcaption>图 1 · 红圈与红虚线：这 7 对点之间不该持续导通</figcaption>
+</figure>
+
+<table>
+  <tr><th style="width:70px">编号</th><th>两支笔分别碰哪里</th><th style="width:230px">正常表现</th></tr>
+  <tr><td>1</td><td>BME688 <b>VIN</b>（第 1 孔） ↔ <b>GND</b>（第 3 孔）</td><td>不持续响</td></tr>
+  <tr><td>2</td><td>BME688 <b>SCK</b>（第 4 孔） ↔ <b>GND</b>（第 3 孔）</td><td>不持续响</td></tr>
+  <tr><td>3</td><td>BME688 <b>SDI</b>（第 6 孔） ↔ <b>GND</b>（第 3 孔）</td><td>不持续响</td></tr>
+  <tr><td>4</td><td>BME688 <b>SCK</b>（第 4 孔） ↔ <b>SDI</b>（第 6 孔）</td><td>不持续响</td></tr>
+  <tr><td>5</td><td>ESP32 <b>上排第 1 个 3V3</b> ↔ <b>下排第 1 个 GND</b></td><td>不持续响</td></tr>
+  <tr><td>6</td><td>ESP32 <b>上排第 4 个 GPIO4</b> ↔ <b>上排第 5 个 GPIO5</b></td><td>不持续响</td></tr>
+  <tr><td>7</td><td>ESP32 <b>上排第 7 个 GPIO7</b> ↔ <b>下排第 1 个 GND</b></td><td>不持续响</td></tr>
+</table>
+
+<div class="warn">
+  <b>「滴一下就停」不是故障。</b>板上有电容，刚碰上去的瞬间电容充电，会响一下；充满后就不响了。
+  同一个点测两次，第一次响、第二次不响，是正常的。<br>
+  <b>一直响</b>才是短路。测到一直响就不要继续插电，按后面第 3 步排查。
+</div>
+
+<h2>第 2 步：测「应该通」的地方 —— 找虚焊、断线</h2>
+
+<p class="lead">这一节检查每根线的两头是不是真的连上了。两支笔碰一根线的两端，<b>必须持续响，且读数接近 0Ω</b>。不响或读数跳动 = 断线、虚焊、插错孔。</p>
+
+<figure>
+  <img src="assets/教程图_万用表检测/03_应该通的检测.png" alt="8 组应该导通的检测点">
+  <figcaption>图 2 · 绿圈与绿虚线：这 8 对点之间应该持续导通</figcaption>
+</figure>
+
+<table>
+  <tr><th style="width:70px">编号</th><th>两支笔分别碰哪里</th><th style="width:230px">正常表现</th></tr>
+  <tr><td>1</td><td><span class="dot r"></span>BME <b>VIN</b> ↔ ESP32 <b>上排第 1 个 3V3</b></td><td>持续响，接近 0Ω</td></tr>
+  <tr><td>2</td><td><span class="dot k"></span>BME <b>GND</b> ↔ ESP32 <b>下排第 1 个 GND</b></td><td>持续响，接近 0Ω</td></tr>
+  <tr><td>3</td><td><span class="dot y"></span>BME <b>SCK</b> ↔ ESP32 <b>上排第 4 个 GPIO4</b></td><td>持续响，接近 0Ω</td></tr>
+  <tr><td>4</td><td><span class="dot b"></span>BME <b>SDI</b> ↔ ESP32 <b>上排第 5 个 GPIO5</b></td><td>持续响，接近 0Ω</td></tr>
+  <tr><td>5</td><td><span class="dot o"></span>MOS <b>(PWM)+</b> ↔ ESP32 <b>上排第 7 个 GPIO7</b></td><td>持续响，接近 0Ω</td></tr>
+  <tr><td>6</td><td><span class="dot k"></span>MOS <b>GND</b> ↔ ESP32 <b>下排最末一针 GND</b></td><td>持续响，接近 0Ω</td></tr>
+  <tr><td>7</td><td>ESP32 <b>下排第 1 个 GND</b> ↔ <b>下排最末一针 GND</b></td><td>持续响，接近 0Ω</td></tr>
+  <tr><td>8</td><td>MOS <b>GND</b> ↔ MOS <b>DC−</b>（螺丝端子）</td><td>持续响，接近 0Ω</td></tr>
+</table>
+
+<div class="tip">
+  <b>第 7、8 项是「共地」检查。</b>ESP32 两个 GND 本来就是同一块板上的地；
+  MOS 板的 GND 和 DC− 也是内部连在一起的。如果不通，PWM 就没有参考地，风扇会不受控，必须修好再上电。<br>
+  <b>DC+、OUT−、OUT+ 这一步不用碰</b>，那是后面接风扇电源和输出用的。
+</div>
+
+<h2>第 3 步：测出短路怎么办 + 焊点好坏怎么看</h2>
+
+<figure>
+  <img src="assets/教程图_万用表检测/04_排查流程与焊点.png" alt="短路排查流程与焊点目视检查">
+  <figcaption>图 3 · 左：从「全拔掉」开始一根根加回去；右：好焊点和坏焊点长什么样</figcaption>
+</figure>
+
+<h3>短路排查流程（严格按顺序做）</h3>
+
+<ol>
+  <li><b>拔掉所有杜邦线和 USB 线。</b>板子完全裸奔。</li>
+  <li><b>先测裸板：</b>ESP32 的 3V3 与 GND、BME688 的 VIN 与 GND。还一直响 = 焊锡自己连在一起了，先修板子，别往下接。</li>
+  <li><b>裸板不响后，只接 BME688 的 4 根线。</b>每接一根，就回头测一次 3V3 与 GND。</li>
+  <li><b>哪根一接上去就响，就是那根错了。</b>拔掉它，对照接线图重插 / 重焊。</li>
+  <li><b>BME 四根全接好且不响，再接 MOS 的 2 根。</b>同样一根一根测。</li>
+  <li><b>全部不响，才允许插 USB。</b>第一次上电建议用最小测试配置，不要直接上完整风扇配置。</li>
+</ol>
+
+<h3>焊点目视 + 手拉检查</h3>
+
+<ul>
+  <li><b>好焊点：</b>光亮、圆锥形，锡把孔和线皮根部包住一点点。</li>
+  <li><b>虚焊：</b>暗淡、发灰、呈球状，和焊盘之间有缝。最常见，也是「时好时坏」的根源。</li>
+  <li><b>连锡：</b>相邻两个孔被一坨锡连在一起。这就是短路，必须吸锡重焊。</li>
+  <li><b>冷焊：</b>表面有裂纹、像豆腐渣。轻碰就掉，必须重焊。</li>
+  <li><b>机械检查：</b>焊完用手轻拉每根线，不掉才算数。拉一下就掉 = 虚焊，万用表也未必立刻测出来。</li>
+</ul>
+
+<div class="warn">
+  <b>表笔打滑会制造假短路。</b>ESP32 针距很小，笔尖一滑同时碰到相邻两个针，表就响了，看起来像短路。
+  测的时候手要稳，笔尖垂直点下去；必要时用鳄鱼夹夹住测点，或者先断电再慢慢对位置。
+</div>
+
+<h2>通过标准：全部满足才上电</h2>
+
+<ul class="check">
+  <li>万用表自检通过：两笔短接蜂鸣，读数接近 0Ω。</li>
+  <li>第 1 步 7 对「不该通」的点，全部不持续响。</li>
+  <li>第 2 步 8 对「应该通」的点，全部持续响且接近 0Ω。</li>
+  <li>所有焊点目视合格，每根线轻拉不掉。</li>
+  <li>USB 线仍未插、风扇 12V 电源仍未接。</li>
+</ul>
+
+<div class="ok">
+  <b>全部通过后：</b>先插 <b>接线的板子 / UART-COM 口</b>，用
+  <span class="mono">狗鼻子_最小测试配置.yaml</span> 做第一次上电，只验证 BME688 和 I²C 扫描；
+  确认日志里能看到传感器，再换回完整配置接风扇。
+</div>
+
+<h2>常见现象速查</h2>
+
+<table>
+  <tr><th style="width:260px">现象</th><th>最可能原因</th><th style="width:230px">怎么处理</th></tr>
+  <tr><td>3V3 与 GND 一直响</td><td>3V3 被锡连到 GND，或杜邦线插错排</td><td>立刻停止上电，拔线逐根排查</td></tr>
+  <tr><td>某根线两头不响</td><td>虚焊 / 断线 / 插错孔</td><td>重焊或对照接线图重插</td></tr>
+  <tr><td>响但读数很大（几十欧以上）</td><td>焊点接触不良、线芯快断</td><td>不要只看蜂鸣，重焊这一端</td></tr>
+  <tr><td>测同一对点第一次响、第二次不响</td><td>板上的电容充电，正常现象</td><td>以第二次及之后的稳定结果为准</td></tr>
+  <tr><td>短接表笔也不响</td><td>档位错 / 表没电 / 表笔坏</td><td>换电池、换表笔，或转 Ω/蜂鸣档</td></tr>
+  <tr><td>AUTO 档碰到线路直接显示电压</td><td>ZT102A 自动识别到带电电路</td><td>说明电路没断电，拔掉所有电源再测</td></tr>
+</table>
+
+</div>
+
+<footer>
+  狗鼻子项目 · 万用表检测教程 · 按 ZOYI ZT102A 编写 · 配图由 <span class="mono">assets/make_multimeter_guide.py</span> 生成
+</footer>
+
+</div>
+</body>
+</html>
